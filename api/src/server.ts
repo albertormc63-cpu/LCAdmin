@@ -9,6 +9,8 @@ const app = buildApp();
 // control para vitar apagados simultadnos
 let cerrando = false;
 
+// #region Cierre de servidory señales de cierre
+//funcion para cerrar el servidor de manera ordenada
 async function cerrarServidor(signal: NodeJS.Signals): Promise<void> {
     if (cerrando) return; // si ya se esta cerrando, no hacer nada
 
@@ -29,7 +31,6 @@ async function cerrarServidor(signal: NodeJS.Signals): Promise<void> {
     }
 
 }
-
 //escuchamos las señales de cierre del servidor
 process.on("SIGINT", () => {
     void cerrarServidor("SIGINT");
@@ -37,7 +38,7 @@ process.on("SIGINT", () => {
 process.on("SIGTERM", () => {
     void cerrarServidor("SIGTERM");
 }); // SIGTERM es la señal que se envia al enviar un mensaje de terminación
-
+// #endregion
 
 //iniciamos el servidor en el puerto 3000 y host
 const iniciarServidor = async () => {
