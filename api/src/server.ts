@@ -9,6 +9,21 @@ const app = buildApp();
 // control para vitar apagados simultadnos
 let cerrando = false;
 
+//iniciamos el servidor en el puerto 3000 y host
+const iniciarServidor = async () => {
+    try {
+        await app.listen({
+            port: env.PORT,
+            host: env.HOST
+        })
+        // console.log("Servidor iniciado en http://127.0.0.1:3000");
+    }
+    catch (error) {
+        app.log.error(error);
+        process.exit(1);
+    }
+};
+
 // #region Cierre de servidory señales de cierre
 //funcion para cerrar el servidor de manera ordenada
 async function cerrarServidor(signal: NodeJS.Signals): Promise<void> {
@@ -39,20 +54,5 @@ process.on("SIGTERM", () => {
     void cerrarServidor("SIGTERM");
 }); // SIGTERM es la señal que se envia al enviar un mensaje de terminación
 // #endregion
-
-//iniciamos el servidor en el puerto 3000 y host
-const iniciarServidor = async () => {
-    try {
-        await app.listen({
-            port: env.PORT,
-            host: env.HOST
-        })
-        // console.log("Servidor iniciado en http://127.0.0.1:3000");
-    }
-    catch (error) {
-        app.log.error(error);
-        process.exit(1);
-    }
-};
 
 iniciarServidor();
